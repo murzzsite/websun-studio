@@ -83,11 +83,23 @@ const TG_LINK = 'https://t.me/+79066989215'; // резерв, если форм�
     const wire = $('#wire'), steps = $$('#steps li'), card = $('#card'), dash = $('.win--dash', stage);
     const tName = $('#tName'), tPhone = $('#tPhone'), send = $('#tSend'), cSrc = $('#cSrc'), cOwn = $('#cOwn');
     const NAME = 'Ирина', PHONE = '+7 900 000-00-00';
-    const len = wire.getTotalLength();
-    wire.style.setProperty('--len', len);
+    const svg = wire.ownerSVGElement, slot0 = $('.slot[data-col="0"]', stage);
+    let len = 1, W = 600, H = 600, lastP = 0;
+    const layout = () => {
+      const s = stage.getBoundingClientRect(), b = send.getBoundingClientRect(), t = slot0.getBoundingClientRect();
+      W = Math.max(1, s.width); H = Math.max(1, s.height);
+      svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      const x1 = b.left - s.left + b.width / 2, y1 = b.bottom - s.top, x2 = t.left - s.left, y2 = t.top - s.top + 16;
+      wire.setAttribute('d', `M${x1} ${y1} C ${x1} ${y1 + (y2 - y1) * 1.2}, ${x2 - 50} ${y2}, ${x2} ${y2}`);
+      len = wire.getTotalLength(); wire.style.setProperty('--len', len);
+    };
+    layout();
+    addEventListener('resize', () => { layout(); apply(lastP); });
+    document.fonts && document.fonts.ready.then(() => { layout(); apply(lastP); });
     const pulse = document.createElement('i'); pulse.className = 'pulse'; stage.append(pulse);
     let last = -1;
     const apply = p => {
+      lastP = p;
       const a = clamp(p / 0.2);
       tName.textContent = NAME.slice(0, Math.round(a * 1.4 * NAME.length));
       tPhone.textContent = PHONE.slice(0, Math.round(clamp(a * 1.6 - .6) * PHONE.length));
@@ -95,7 +107,7 @@ const TG_LINK = 'https://t.me/+79066989215'; // резерв, если форм�
       const w = clamp((p - 0.22) / 0.2);
       wire.style.setProperty('--off', len * (1 - w));
       const pt = wire.getPointAtLength(len * w);
-      pulse.style.left = (pt.x / 600 * 100) + '%'; pulse.style.top = (pt.y / 520 * 100) + '%';
+      pulse.style.left = (pt.x / W * 100) + '%'; pulse.style.top = (pt.y / H * 100) + '%';
       pulse.style.opacity = w > 0 && w < 1 ? 1 : 0;
       card.classList.toggle('in', p > 0.42);
       cSrc.classList.toggle('in', p > 0.5);
@@ -104,7 +116,7 @@ const TG_LINK = 'https://t.me/+79066989215'; // резерв, если форм�
       card.classList.toggle('won', p > 0.86);
       dash.classList.toggle('in', p > 0.7);
       const st = p < 0.21 ? 0 : p < 0.45 ? 1 : p < 0.68 ? 2 : 3;
-      if (st !== last) { last = st; steps.forEach((l, i) => l.classList.toggle('on', i === st)); }
+      if (st !== last) { last = st; stage.dataset.step = st; steps.forEach((l, i) => l.classList.toggle('on', i === st)); }
     };
     if (reduce) { sec.classList.add('static'); apply(1); steps.forEach(l => l.classList.add('on')); return; }
     let tick = false;
