@@ -278,7 +278,16 @@ p{margin:0}
   .plist__go{grid-column:2;grid-row:1}
   .plist__p{grid-column:1;grid-row:3}
   .revs{grid-template-columns:1fr}
-  .path__grid{grid-template-columns:1fr;gap:20px}
+  .path__grid{grid-template-columns:1fr;gap:16px}
+  .path{height:320vh}
+  .path h2{font-size:clamp(24px,4vw,34px);margin-bottom:12px}
+  .path .kicker{margin-bottom:8px}
+  .steps li{padding:6px 0 6px 38px}
+  .steps li::before{top:6px;width:24px;height:24px;left:-13px;font-size:12px}
+  .steps li b{font-size:16px}
+  .steps li span{display:none}
+  .steps li.on span{display:block;font-size:14px}
+  .stage{width:min(100%,560px,calc((100svh - 330px) * 1.15));margin-inline:auto}
 }
 @media (max-width:760px){
   body{font-size:17px}
@@ -295,15 +304,6 @@ p{margin:0}
   .qprev li:nth-child(2),.qprev li:nth-child(3){margin-left:0}
   .fm{padding:20px}
   .fab{display:inline-flex}
-  .path{height:320vh}
-  .path h2{font-size:26px;margin-bottom:12px}
-  .path .kicker{margin-bottom:8px}
-  .steps li{padding:6px 0 6px 38px}
-  .steps li::before{top:6px;width:24px;height:24px;left:-13px;font-size:12px}
-  .steps li b{font-size:16px}
-  .steps li span{display:none}
-  .steps li.on span{display:block;font-size:14px}
-  .stage{max-width:440px;margin-inline:auto}
   .win__body{padding:9px}
   .win__h{font-size:12px;margin-bottom:6px}
   .fld{padding:3px 6px;margin-bottom:5px;min-height:34px}
@@ -317,7 +317,7 @@ p{margin:0}
   .bars li{grid-template-columns:50px 1fr;font-size:10px}
   .win__bar{padding:5px 8px;font-size:10px}
 }
-@media (max-width:760px) and (max-height:700px){
+@media (max-width:1024px) and (max-height:700px){
   .steps li.on span{display:none}
 }
 
