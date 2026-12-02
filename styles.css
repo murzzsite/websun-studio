@@ -333,3 +333,4 @@ p{margin:0}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
 }
+@media (max-width:420px){.mk-pill [data-pill-item]{padding:9px 11px;font-size:14px}}
